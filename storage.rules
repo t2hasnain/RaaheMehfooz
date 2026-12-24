@@ -1,0 +1,51 @@
+rules_version = '2';
+
+// Firebase Storage Security Rules — RaaheMehfooz
+// Enforces authenticated UID-scoped uploads, strict image MIME types, and file-size caps.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isVerifiedUser() {
+      return request.auth != null
+        && (request.auth.token.email_verified == true
+            || request.auth.token.firebase.sign_in_provider == 'google.com');
+    }
+
+    function isValidImage() {
+      return request.resource != null
+        && request.resource.contentType != null
+        && request.resource.contentType.matches('^image/(jpeg|png|webp)$');
+    }
+
+    // Citizen hazard report photos (GPS and map-pin reports share this path):
+    // /reports/{uid}/{reportId}/photo-1.{jpg|png|webp} through photo-4.*
+    // Legacy single-photo filenames photo.{jpg|png|webp} remain readable/writable.
+    match /reports/{uid}/{reportId}/{fileName} {
+      // Public read so map pins and route hazard previews load cleanly
+      allow read: if true;
+      // Only the verified authenticated owner may upload/replace images <= 5 MB
+      allow create, update: if isVerifiedUser()
+        && request.auth.uid == uid
+        && isValidImage()
+        && ((fileName.matches('^photo(-[1-4])?\\.jpg$') && request.resource.contentType == 'image/jpeg')
+            || (fileName.matches('^photo(-[1-4])?\\.png$') && request.resource.contentType == 'image/png')
+            || (fileName.matches('^photo(-[1-4])?\\.webp$') && request.resource.contentType == 'image/webp'))
+        && request.resource.size <= 5 * 1024 * 1024;
+      allow delete: if isVerifiedUser() && request.auth.uid == uid;
+    }
+
+    // User profile avatars: /avatars/{uid}/{fileName}
+    match /avatars/{uid}/{fileName} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && isValidImage()
+        && request.resource.size <= 2 * 1024 * 1024;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Default deny everything else
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

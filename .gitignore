@@ -1,0 +1,44 @@
+# Secrets & local environment files (NEVER commit!)
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Google Cloud / Firebase service account keys & certificates
+*service-account*.json
+gdp-event-*.json
+backend/secrets/
+*.pem
+*.key
+
+# Node / Next.js
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+out/
+frontend/my-app/my-app/
+
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Large downloaded GeoTIFF rasters (>25-97 MB; re-fetch via backend/scripts/import_datasets.py)
+*.tif
+*.tiff
+*.part
+backend/data/dem/
+backend/data/landcover/
+backend/data/runtime/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

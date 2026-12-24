@@ -1,0 +1,89 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "citizen_reports",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "status", "order": "ASCENDING" },
+        { "fieldPath": "created_at", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "citizen_reports",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "primary_category", "order": "ASCENDING" },
+        { "fieldPath": "created_at", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "citizen_reports",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "reporter_uid", "order": "ASCENDING" },
+        { "fieldPath": "created_at", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "citizen_reports",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "reporter_uid", "order": "ASCENDING" },
+        { "fieldPath": "status", "order": "ASCENDING" },
+        { "fieldPath": "created_at", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "citizen_reports",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "verification_status", "order": "ASCENDING" },
+        { "fieldPath": "helpful_count", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "citizen_reports",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "status", "order": "ASCENDING" },
+        { "fieldPath": "helpful_count", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "citizen_reports",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "report_method", "order": "ASCENDING" },
+        { "fieldPath": "created_at", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "citizen_reports",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "report_method", "order": "ASCENDING" },
+        { "fieldPath": "helpful_count", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "citizen_reports",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "area", "order": "ASCENDING" },
+        { "fieldPath": "created_at", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "citizen_reports",
+      "fieldPath": "photo_urls",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "citizen_reports",
+      "fieldPath": "storage_paths",
+      "indexes": []
+    }
+  ]
+}
